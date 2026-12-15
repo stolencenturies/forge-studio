@@ -1,47 +1,63 @@
 # FORGE — Digital Product Studio
 
-**From idea to working product.**
+**Ideas deserve to become real.**
 
-A custom WordPress digital product studio website built with a bespoke theme and companion functionality plugin. FORGE demonstrates product-focused web design, WordPress development, custom content architecture, and practical lead-generation workflows.
+FORGE is an independent portfolio project: a custom WordPress digital product studio website built with a bespoke theme and a companion functionality plugin. It explores how a modern product studio can present selected work, explain its capabilities, and receive structured project enquiries.
+
 > **Project type:** Independent portfolio / demonstration project
 > **Author:** Sebastien Chevalier
 > **Version:** 1.0.0
+> **Status:** Portfolio demonstration
+
+---
+
+## Visual preview
+
+### Homepage
+
+The homepage introduces FORGE through an editorial layout, a restrained cream-and-sage palette, oversized typography, and a distinctive orbital identity.
+
+![FORGE homepage](docs/screenshots/01-forge-homepage.webp)
+
+### Selected work
+
+The project archive brings the work together with category filters and a searchable project collection.
+
+![FORGE project archive](docs/screenshots/02-project-archive.webp)
+
+### Featured case study: Relaybox
+
+The Relaybox page demonstrates how an individual project is presented within FORGE, including its product positioning and interface imagery. Relaybox is a separate webhook inspection and event-management application; this image shows its case-study presentation inside the FORGE website.
+
+![FORGE Relaybox case study](docs/screenshots/03-relaybox-case-study.png)
+
+### Contact experience
+
+The contact page uses a structured enquiry form to collect project information, including service requirements and estimated budget.
+
+![FORGE contact page](docs/screenshots/04-forge-contact.webp)
+
 ---
 
 ## Overview
 
-FORGE is a portfolio project exploring how a modern digital product studio could present its work, explain its services, and receive project enquiries.
+FORGE is built as two independent WordPress components:
 
-The project is built with a custom WordPress theme and a separate functionality plugin. The separation keeps presentation and core site functionality independent.
+- **FORGE Studio** — a custom theme responsible for the website's presentation and templates.
+- **FORGE Core** — a companion plugin responsible for custom content structures and enquiry functionality.
 
-## Repository structure
-
-```text
-forge-source/
-├── forge-studio/
-│   ├── assets/
-│   ├── templates and theme files
-│   └── style.css
-├── forge-core/
-│   ├── includes/
-│   └── forge-core.php
-├── .gitignore
-└── README.md
-```
-
-- **`forge-studio/`** — Custom WordPress theme and presentation layer.
-- **`forge-core/`** — Custom functionality plugin, content types, taxonomies, and enquiry handling.
+Keeping presentation and core functionality separate makes the project easier to maintain and demonstrates a practical WordPress architecture.
 
 ## Features
 
-### Custom WordPress experience
+### FORGE Studio theme
 
-- Bespoke digital product studio theme.
+- Bespoke digital product studio design.
 - Responsive layouts for desktop and mobile.
-- Custom project archive and individual case-study presentation.
+- Custom homepage, project archive, and individual project templates.
 - Navigation, footer, and reusable site components.
-- Search and project-category filtering.
-- Accessibility-conscious interactions and reduced-motion support.
+- Project search and category filtering.
+- Accessibility-conscious interactions, visible focus states, and reduced-motion support.
 
 ### FORGE Core plugin
 
@@ -56,7 +72,7 @@ forge-source/
 
 The contact form collects project details and stores submissions in the WordPress administration area. Email notifications depend on the site's own mail configuration.
 
-The repository does not include SMTP credentials or a configured mail-provider account. Set up your own mail delivery provider when installing the project.
+The repository does not include SMTP credentials or a configured mail-provider account. Configure your own mail delivery provider if email notifications are required.
 
 ## Technology
 
@@ -66,17 +82,42 @@ The repository does not include SMTP credentials or a configured mail-provider a
 - CSS
 - JavaScript
 
-## Requirements
+## Repository structure
+
+```text
+forge-source/
+├── forge-studio/
+│   ├── assets/
+│   │   ├── css/
+│   │   ├── images/
+│   │   └── js/
+│   ├── archive-forge_project.php
+│   ├── single-forge_project.php
+│   ├── front-page.php
+│   ├── functions.php
+│   └── style.css
+├── forge-core/
+│   ├── includes/
+│   └── forge-core.php
+├── docs/
+│   └── screenshots/
+├── .gitignore
+└── README.md
+```
+
+## Installation
+
+### Requirements
 
 - WordPress 6.5 or later
 - PHP 8.0 or later
 - A local or hosted WordPress installation
 
-## Installation
+### Setup
 
 1. Copy `forge-studio/` into `wp-content/themes/`.
 2. Copy `forge-core/` into `wp-content/plugins/`.
-3. From the WordPress dashboard, activate **FORGE Core** under Plugins.
+3. In the WordPress dashboard, activate **FORGE Core** under Plugins.
 4. Activate **FORGE Studio** under Appearance → Themes.
 5. Configure your site's homepage and navigation.
 6. Create project entries and assign project categories.
@@ -88,31 +129,11 @@ The repository does not include SMTP credentials or a configured mail-provider a
 
 8. Configure your own SMTP or mail delivery provider if you want enquiry email notifications.
 
-## Featured case study: Relaybox
+## Featured project: Relaybox
 
-Relaybox is a separate webhook inspection and event-management application featured as a FORGE portfolio case study. The screenshots below document that project; they are not screenshots of the FORGE WordPress interface.
+Relaybox is a separate webhook inspection and event-management application featured as a FORGE portfolio case study. The FORGE repository includes supporting Relaybox interface screenshots and an architecture illustration under `forge-studio/assets/images/`.
 
-### Relaybox screenshots
-
-**Event inbox**
-
-![Relaybox event inbox](forge-studio/assets/images/relaybox/01-event-inbox.png)
-
-**Endpoint management**
-
-![Relaybox endpoint management](forge-studio/assets/images/relaybox/02-endpoint-management.png)
-
-**Event inspector**
-
-![Relaybox event inspector](forge-studio/assets/images/relaybox/03-event-inspector.png)
-
-**Activity timeline**
-
-![Relaybox activity timeline](forge-studio/assets/images/relaybox/04-activity-timeline.png)
-
-**API reference**
-
-![Relaybox API reference](forge-studio/assets/images/relaybox/05-api-reference.png)
+The Relaybox images document that separate product; they are not screenshots of the FORGE WordPress interface.
 
 ## Security and configuration
 
@@ -128,11 +149,11 @@ It does not include:
 
 Configure credentials and environment-specific settings on your own installation. Review the code and configuration before deploying to production.
 
-## Project status
+## Project scope and status
 
 **Version 1.0.0 — Portfolio demonstration**
 
-FORGE is an independent portfolio build, not a claim of a commissioned client deployment or a live commercial agency. Its purpose is to demonstrate custom WordPress engineering, product presentation, and practical website functionality.
+FORGE is an independent portfolio build, not a claim of a commissioned client deployment or a live commercial agency. Its purpose is to demonstrate custom WordPress engineering, product presentation, custom content architecture, and practical website functionality.
 
 ## Author
 
